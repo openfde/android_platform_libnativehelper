@@ -68,6 +68,23 @@ cc_library_headers {
 }
 
 cc_library_headers {
+    name: "libnativehelper_include_only",
+    host_supported: true,
+    export_include_dirs: [
+        "include",
+    ],
+    header_libs: ["jni_headers"],
+    export_header_lib_headers: ["jni_headers"],
+    // As part of mainline modules(APEX), it should support at least 29(Q)
+    min_sdk_version: "29",
+    sdk_version: "minimum",
+    apex_available: [
+        "//apex_available:platform",
+        "//apex_available:anyapex",
+    ],
+}
+
+cc_library_headers {
     name: "libnativehelper_header_only",
     host_supported: true,
     export_include_dirs: [
